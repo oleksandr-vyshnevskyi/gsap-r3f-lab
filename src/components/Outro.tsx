@@ -1,6 +1,29 @@
+"use client";
+
+import { useRef } from "react";
+import { gsap, useGSAP } from "@/lib/gsap";
+
 export default function Outro() {
+  const container = useRef<HTMLElement>(null);
+  
+  useGSAP(
+  () => {
+    gsap.from(".outro-item", {
+      y: 80,
+      autoAlpha: 0,
+      duration: 0.9,
+      stagger: 0.12,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: container.current,
+        start: "top 45%",
+      },
+    });
+  },
+  { scope: container }
+);
   return (
-    <section className="flex min-h-svh flex-col items-start justify-center gap-10 bg-ink px-6 py-20 text-paper md:px-18">
+    <section ref={container} className="flex min-h-svh flex-col items-start justify-center gap-10 bg-ink px-6 py-20 text-paper md:px-18">
       <h2 className="outro-item max-w-5xl text-5xl font-semibold tracking-tighter md:text-8xl">
         Drag it, scroll it, read the code.
       </h2>

@@ -1,3 +1,8 @@
+"use client";
+
+import { useRef } from "react";
+import { gsap, useGSAP } from "@/lib/gsap";
+
 const rows = [
   {
     title: "useGSAP",
@@ -14,8 +19,32 @@ const rows = [
 ];
 
 export default function Reveal() {
+  const container = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const items = gsap.utils.toArray<HTMLElement>(".reveal-row");
+
+      items.forEach((item, index) => {
+        gsap.from(item, {
+          x: index % 2 === 0 ? -260 : 260,
+          autoAlpha: 0,
+          duration: 0.9,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: item,
+            start: "top 82%",
+          },
+        });
+      });
+    },
+    { scope: container },
+  );
   return (
-    <section className="flex min-h-svh flex-col justify-center overflow-hidden bg-paper px-6 py-20 md:px-18">
+    <section
+      ref={container}
+      className="flex min-h-svh flex-col justify-center overflow-hidden bg-paper px-6 py-20 md:px-18"
+    >
       {rows.map(({ title, text }) => (
         <div
           key={title}
