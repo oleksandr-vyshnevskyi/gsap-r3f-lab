@@ -1,10 +1,29 @@
 "use client";
+import { useRef } from "react";
+import { gsap, useGSAP } from "@/lib/gsap";
 
 import HeroScene from "@/components/HeroScene";
 
 export default function Hero() {
+  const container = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const tl = gsap.timeline({
+        defaults: { duration: 1, ease: "power3.out" },
+      });
+
+      tl.from(".hero-line", { yPercent: 110, stagger: 0.14 });
+      tl.from(".hero-text", { y: 30, autoAlpha: 0 }, "-=0.6");
+    },
+    { scope: container },
+  );
+
   return (
-    <section className="grid min-h-svh items-center gap-10 bg-mist px-6 py-12 md:grid-cols-2 md:px-18">
+    <section
+      ref={container}
+      className="grid min-h-svh items-center gap-10 bg-mist px-6 py-12 md:grid-cols-2 md:px-18"
+    >
       <div>
         <h1 className="text-[clamp(4.5rem,13vw,11rem)] leading-[0.9] font-semibold tracking-[-0.06em]">
           <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
