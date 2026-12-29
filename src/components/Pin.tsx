@@ -9,35 +9,36 @@ export default function Pin() {
 
   useGSAP(
     () => {
-       const mm = gsap.matchMedia();
+      const mm = gsap.matchMedia();
 
-    mm.add(MOTION_OK, () => {
-      const tl = gsap.timeline({
-        defaults: { duration: 1, ease: "none" },
-        scrollTrigger: {
-          trigger: container.current,
-          start: "top top",
-          end: "+=1100",
-          pin: true,
-          scrub: 1,
-        },
+      mm.add(MOTION_OK, () => {
+        const tl = gsap.timeline({
+          defaults: { duration: 1, ease: "none" },
+          scrollTrigger: {
+            trigger: container.current,
+            start: "top top",
+            end: "+=1100",
+            pin: true,
+            scrub: 1,
+          },
+        });
+
+        tl.from(".pin-clip", { attr: { width: CURVE_START.x } }, 0);
+        tl.from(".pin-ball", { attr: { cx: CURVE_START.x } }, 0);
+        tl.from(
+          ".pin-ball",
+          { attr: { cy: CURVE_START.y }, ease: "power3.inOut" },
+          0,
+        );
       });
-     
-
-      tl.from(".pin-clip", { attr: { width: CURVE_START.x } }, 0);
-      tl.from(".pin-ball", { attr: { cx: CURVE_START.x } }, 0);
-      tl.from(
-        ".pin-ball",
-        { attr: { cy: CURVE_START.y }, ease: "power3.inOut" },
-        0,
-        
-      );
-       });
     },
     { scope: container },
   );
   return (
-    <section ref={container} className="grid h-svh content-center items-center gap-8 overflow-hidden bg-signal px-6 py-12 md:grid-cols-[24rem_1fr] md:px-18">
+    <section
+      ref={container}
+      className="grid h-svh content-center items-center gap-8 overflow-hidden bg-signal px-6 py-12 md:grid-cols-[24rem_1fr] md:px-18"
+    >
       <div className="md:self-start">
         <h2 className="text-5xl font-semibold tracking-tighter md:text-7xl">
           Scroll is time

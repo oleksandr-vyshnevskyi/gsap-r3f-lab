@@ -22,20 +22,20 @@ export default function Reveal() {
 
   useGSAP(
     () => {
-       const mm = gsap.matchMedia();
+      const mm = gsap.matchMedia();
       const items = gsap.utils.toArray<HTMLElement>(".reveal-row");
-   mm.add(MOTION_OK, () => {
-      items.forEach((item, index) => {
-        gsap.from(item, {
-          x: index % 2 === 0 ? -260 : 260,
-          autoAlpha: 0,
-          duration: 0.9,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: item,
-            start: "top 82%",
-          },
-        });
+      mm.add(MOTION_OK, () => {
+        items.forEach((item, index) => {
+          gsap.from(item, {
+            x: index % 2 === 0 ? -260 : 260,
+            autoAlpha: 0,
+            duration: 0.9,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: item,
+              start: "top 82%",
+            },
+          });
         });
       });
     },
