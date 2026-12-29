@@ -1,20 +1,54 @@
 "use client";
 
-import { Suspense } from "react";
-import { Canvas } from "@react-three/fiber";
+import { Suspense, useRef } from "react";
+import type { Group } from "three";
+import { Canvas, useFrame } from "@react-three/fiber";
 import {
   ContactShadows,
   Environment,
   Lightformer,
+  OrbitControls,
   useGLTF,
 } from "@react-three/drei";
+import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 
 const MODEL_URL = "/models/car.glb";
 
 function Car() {
   const { scene } = useGLTF(MODEL_URL);
+  const car = useRef<Group>(null);
+  const spinning = useRef(false);
 
-  return <primitive object={scene} rotation={[0, -0.7, 0]} />;
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add(MOTION_OK, () => {
+      if (!car.current) return;
+
+      spinning.current = true;
+      gsap.from(car.current.position, {
+        x: 6,
+        duration: 1.6,
+        ease: "power3.out",
+      });
+
+      return () => {
+        spinning.current = false;
+      };
+    });
+  });
+
+  useFrame((_, delta) => {
+    if (!car.current || !spinning.current) return;
+
+    car.current.rotation.y += delta * 0.25;
+  });
+
+  return (
+    <group ref={car} rotation={[0, -0.7, 0]}>
+      <primitive object={scene} />
+    </group>
+  );
 }
 
 useGLTF.preload(MODEL_URL);
@@ -23,7 +57,7 @@ export default function HeroScene() {
   return (
     <div
       aria-hidden="true"
-      className="-mx-6 aspect-[8/7] md:ml-0 md:-mr-18"
+     className="-mx-6 aspect-[8/7] cursor-grab active:cursor-grabbing md:ml-0 md:-mr-18 [&_*]:touch-pan-y!"
     >
       <Canvas flat dpr={[1, 2]} camera={{ position: [0, 1.9, 8.6], fov: 32 }}>
         <ambientLight intensity={0.6} />
@@ -54,6 +88,12 @@ export default function HeroScene() {
             />
           </Environment>
         </Suspense>
+        <OrbitControls
+  enableZoom={false}
+  enablePan={false}
+  minPolarAngle={Math.PI / 3}
+  maxPolarAngle={Math.PI / 2.1}
+/>
       </Canvas>
     </div>
   );
