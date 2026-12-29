@@ -2,13 +2,16 @@
 
 import { useRef } from "react";
 import { CURVE_END, CURVE_PATH, CURVE_START } from "@/lib/curve";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 
 export default function Pin() {
   const container = useRef<HTMLElement>(null);
 
   useGSAP(
     () => {
+       const mm = gsap.matchMedia();
+
+    mm.add(MOTION_OK, () => {
       const tl = gsap.timeline({
         defaults: { duration: 1, ease: "none" },
         scrollTrigger: {
@@ -19,6 +22,7 @@ export default function Pin() {
           scrub: 1,
         },
       });
+     
 
       tl.from(".pin-clip", { attr: { width: CURVE_START.x } }, 0);
       tl.from(".pin-ball", { attr: { cx: CURVE_START.x } }, 0);
@@ -26,7 +30,9 @@ export default function Pin() {
         ".pin-ball",
         { attr: { cy: CURVE_START.y }, ease: "power3.inOut" },
         0,
+        
       );
+       });
     },
     { scope: container },
   );

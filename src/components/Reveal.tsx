@@ -1,8 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
-
+import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 const rows = [
   {
     title: "useGSAP",
@@ -23,8 +22,9 @@ export default function Reveal() {
 
   useGSAP(
     () => {
+       const mm = gsap.matchMedia();
       const items = gsap.utils.toArray<HTMLElement>(".reveal-row");
-
+   mm.add(MOTION_OK, () => {
       items.forEach((item, index) => {
         gsap.from(item, {
           x: index % 2 === 0 ? -260 : 260,
@@ -35,6 +35,7 @@ export default function Reveal() {
             trigger: item,
             start: "top 82%",
           },
+        });
         });
       });
     },

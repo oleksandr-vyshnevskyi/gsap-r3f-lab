@@ -1,24 +1,27 @@
 "use client";
 import { useRef } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 
 import HeroScene from "@/components/HeroScene";
 
 export default function Hero() {
   const container = useRef<HTMLElement>(null);
 
-  useGSAP(
-    () => {
+useGSAP(
+  () => {
+    const mm = gsap.matchMedia();
+
+    mm.add(MOTION_OK, () => {
       const tl = gsap.timeline({
         defaults: { duration: 1, ease: "power3.out" },
       });
 
       tl.from(".hero-line", { yPercent: 110, stagger: 0.14 });
       tl.from(".hero-text", { y: 30, autoAlpha: 0 }, "-=0.6");
-    },
-    { scope: container },
-  );
-
+    });
+  },
+  { scope: container }
+);
   return (
     <section
       ref={container}

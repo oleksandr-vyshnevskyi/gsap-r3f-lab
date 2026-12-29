@@ -1,13 +1,16 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 
 export default function Outro() {
   const container = useRef<HTMLElement>(null);
-  
+
   useGSAP(
   () => {
+     const mm = gsap.matchMedia();
+
+    mm.add(MOTION_OK, () => {
     gsap.from(".outro-item", {
       y: 80,
       autoAlpha: 0,
@@ -18,6 +21,7 @@ export default function Outro() {
         trigger: container.current,
         start: "top 45%",
       },
+    });
     });
   },
   { scope: container }
