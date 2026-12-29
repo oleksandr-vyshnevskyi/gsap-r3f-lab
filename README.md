@@ -9,6 +9,8 @@
 
 A small practice project with scroll animations and an interactive 3D car. Animations respect `prefers-reduced-motion`.
 
+![Motion Lab hero section with a yellow 3D car](docs/preview.png)
+
 ```bash
 npm install
 npm run dev
